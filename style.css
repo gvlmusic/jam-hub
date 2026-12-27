@@ -1,0 +1,91 @@
+@font-face{font-family:'Martian Mono';src:url(vendor/martian-mono.woff2) format('woff2');font-weight:100 800;font-stretch:75% 112.5%}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font:400 12px/1.3 'Martian Mono',ui-monospace,monospace}
+svg{fill:none;stroke:#fff;stroke-width:1.5;display:block}
+svg text{fill:#fff;stroke:none;font-size:11px}
+h1,h2,p{margin:0;font-weight:400;font-size:12px}
+button,select{font:inherit;color:#fff;background:#000;border:1.5px solid #fff;border-radius:6px;cursor:pointer}
+button.on{background:#fff;color:#000}
+select{border:0;height:44px;min-width:0;text-overflow:ellipsis}
+input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:1;cursor:ns-resize}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+input:focus-visible+*{outline:1px dashed #fff;outline-offset:3px}
+.num{text-align:right;white-space:nowrap}
+.box{border:1.5px solid #fff;border-radius:6px}
+#app{min-height:100vh;display:flex;flex-direction:column}
+header{min-height:72px;padding:10px 28px;border-bottom:1px solid #fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px}
+header .logo{display:flex;align-items:center;gap:14px}
+header h1{font-size:20px;font-weight:300;letter-spacing:.08em}
+.link{flex:1 1 360px;max-width:680px;display:flex;align-items:center;gap:14px}
+.link svg{flex:1;min-width:0;height:24px}
+.link .num{min-width:210px}
+.roomid{display:flex;align-items:center;gap:16px;white-space:nowrap}
+.roomid button{height:44px;width:124px}
+main{flex:1;display:flex;flex-wrap:wrap}
+section{padding:22px 28px;min-width:0;display:flex;flex-direction:column}
+.ch{flex:1 1 402px;gap:18px}
+.ch.b{order:3}
+.sync{order:2;flex:1 1 320px;border:solid #fff;border-width:0 1px;gap:14px;justify-content:space-between}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.head h2{font-size:26px;font-weight:200}
+.head span{display:flex;align-items:center;gap:10px}
+.row{min-height:46px;padding:0 14px;display:flex;align-items:center;gap:12px}
+.row+.row{border-top:1px solid #fff}
+.row .lab{width:74px;flex:none}
+.row select,.row .dev{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .dev{padding-left:4px}
+.row .st{width:76px;flex:none}
+.body{flex:1;display:flex;gap:20px}
+.b .body{flex-direction:row-reverse}
+.tone{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.eq{width:100%;height:190px}
+.eq path{vector-effect:non-scaling-stroke}
+.knobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0}
+.knob{display:flex;flex-direction:column;align-items:center;gap:2px}
+.knob>div:first-child{position:relative;width:88px;height:78px;touch-action:none}
+.knob .val{display:flex;gap:8px;white-space:nowrap}
+.knob .val span{color:#a6a6a6}
+.mute{height:46px;letter-spacing:.08em}
+.lev{width:168px;flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.lev>div:first-child{display:flex;justify-content:space-between}
+.fader{position:relative;width:52px;height:430px}
+.fader input{writing-mode:vertical-lr;direction:rtl}
+.read{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.read b{font-size:20px;font-weight:300;white-space:nowrap}
+.inv{background:#fff;color:#000}
+.dial{position:relative;width:100%;max-width:236px;margin:0 auto}
+.dial>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.dial b{font-size:38px;font-weight:200;line-height:1.1;font-stretch:75%}
+.dial button{width:44px;height:44px;border-radius:50%;font-size:20px;font-weight:300}
+.pair{display:flex;align-items:center;gap:8px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.row .who{width:66px;flex:none}
+.row .phase{flex:1;min-width:0;height:24px}
+.row .lock{width:128px;flex:none}
+.step{border:0;width:44px;height:44px;font-size:18px}
+.beats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.beats i{height:12px;border:1.5px solid #fff;border-radius:3px}
+.beats i.on{background:#fff}
+.mixhead{display:flex;align-items:center;gap:10px;height:24px}
+.mixhead select{flex:1;height:24px}
+.mix .spec{width:100%;height:54px}
+.mix .spec path{vector-effect:non-scaling-stroke}
+.mix .level{width:100%;border-top:1px solid #fff}
+.mix .row{border-top:1px solid #fff}
+.hf{position:relative;flex:1;min-width:0;height:44px}
+.hf input{cursor:ew-resize}
+.hf .slot{position:absolute;left:0;right:0;top:19px;height:6px;border:1.5px solid #fff;border-radius:3px}
+.hf .cap{position:absolute;top:5px;width:28px;height:34px;border:1.5px solid #fff;border-radius:4px;background:#000}
+.hf .cap::after{content:'';display:block;width:3px;height:23px;margin:4px auto 0;background:#fff}
+.go{display:flex;gap:12px}
+.go button{height:80px;display:flex;align-items:center;justify-content:center;gap:12px}
+.go .play{flex:1;font-size:18px;font-weight:300;letter-spacing:.06em}
+.go .rec{flex:1.25;flex-direction:column;gap:7px}
+.go .rec b{font-size:22px;font-weight:300;font-stretch:75%}
+.go svg{fill:currentColor;stroke:none}
+#gate{position:fixed;inset:0;z-index:9;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:28px;text-align:center}
+#gate svg{stroke-width:.8}
+#gate h1{font-size:40px;font-weight:200;letter-spacing:.1em}
+#gate p{max-width:46ch;font-size:14px;line-height:1.6}
+#gate button{height:64px;padding:0 40px;font-size:16px;letter-spacing:.06em}
+[hidden]{display:none!important}
